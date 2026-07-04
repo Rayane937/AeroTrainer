@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Apprendre — AeroTrainer</title>
-  <meta name="description" content="Fiches pédagogiques et simulations interactives : portance, vent traversier, altimètre, finesse, facteur de charge.">
+  <meta name="description" content="Fiches pédagogiques et simulations interactives : portance, vent traversier, atmosphère ISA, nuages, instruments, alphabet aéronautique.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
@@ -43,24 +43,222 @@
 
     <section class="section">
       <div class="conteneur">
-        <!-- Module en construction : contenu prévu par le plan projet -->
-        <div class="panneau a-venir">
-          <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="9"/>
-            <polygon points="14.5,9.5 12.8,12.8 9.5,14.5 11.2,11.2" fill="currentColor" stroke="none"/>
-          </svg>
-          <h2>Module en préparation</h2>
-          <p style="color:var(--texte-2)">Les simulations arrivent bientôt. Au programme :</p>
-          <ul>
-            <li>Les 4 forces du vol et la portance (simulation interactive)</li>
-            <li>Vent traversier et dérive en navigation</li>
-            <li>Altimètre et pression atmosphérique</li>
-            <li>Finesse et plané</li>
-            <li>Facteur de charge en virage</li>
-            <li>Fiches : atmosphère ISA, nuages, instruments, alphabet aéro</li>
-          </ul>
-          <p style="margin-top:1.4rem"><a class="btn btn-or" href="quiz.html">En attendant, entraîne-toi au quiz</a></p>
-        </div>
+
+        <!-- Menu d'accès rapide aux fiches -->
+        <nav class="menu-fiches" aria-label="Fiches">
+          <a href="#portance">4 forces &amp; portance</a>
+          <a href="#vent">Vent traversier</a>
+          <a href="#isa">Atmosphère ISA</a>
+          <a href="#nuages">Nuages</a>
+          <a href="#instruments">Instruments</a>
+          <a href="#alphabet">Alphabet aéro</a>
+        </nav>
+
+        <!-- ============================================================
+             Fiche 1 — Les 4 forces du vol et la portance (simulation)
+             ============================================================ -->
+        <article class="fiche" id="portance">
+          <div class="panneau">
+            <h2>Les 4 forces du vol et la <span class="accent">portance</span></h2>
+            <p class="intro">
+              En vol, quatre forces s'équilibrent : la <strong>portance</strong> s'oppose au
+              <strong>poids</strong>, la <strong>traction</strong> de l'hélice s'oppose à la
+              <strong>traînée</strong>. La portance suit la formule
+              <em>L&nbsp;=&nbsp;½&nbsp;ρV²SCz</em> : elle grandit avec le carré de la vitesse
+              et avec l'angle d'incidence… jusqu'à l'angle critique (~17°) où l'écoulement
+              décolle de l'aile : c'est le <strong>décrochage</strong>. Joue avec les curseurs
+              et regarde l'avion monter, descendre ou décrocher.
+            </p>
+
+            <canvas class="sim-canvas" id="sim-portance" width="960" height="480"
+                    aria-label="Simulation animée des quatre forces du vol"></canvas>
+
+            <div class="lectures">
+              <div class="lecture"><span class="nom">Portance</span><span class="val" id="p-lec-portance">—</span></div>
+              <div class="lecture"><span class="nom">Poids</span><span class="val" id="p-lec-poids">—</span></div>
+              <div class="lecture"><span class="nom">Densité de l'air ρ</span><span class="val" id="p-lec-rho">—</span></div>
+              <div class="lecture"><span class="nom">État de vol</span><span class="val" id="p-lec-etat">—</span></div>
+            </div>
+
+            <div class="controles">
+              <label class="controle">
+                <span class="ligne"><span>Vitesse de l'avion</span><span class="valeur" id="p-vitesse-val">180 km/h</span></span>
+                <input type="range" id="p-vitesse" min="80" max="360" step="5" value="180">
+              </label>
+              <label class="controle">
+                <span class="ligne"><span>Angle d'incidence</span><span class="valeur" id="p-incidence-val">4°</span></span>
+                <input type="range" id="p-incidence" min="-2" max="25" step="1" value="4">
+              </label>
+              <label class="controle">
+                <span class="ligne"><span>Altitude (densité de l'air)</span><span class="valeur" id="p-altitude-val">0 m</span></span>
+                <input type="range" id="p-altitude" min="0" max="12000" step="250" value="0">
+              </label>
+            </div>
+          </div>
+        </article>
+
+        <!-- ============================================================
+             Fiche 2 — Vent traversier et dérive (simulation)
+             ============================================================ -->
+        <article class="fiche" id="vent">
+          <div class="panneau">
+            <h2>Vent traversier et <span class="accent">dérive</span></h2>
+            <p class="intro">
+              Un avion se déplace <em>dans</em> la masse d'air, et la masse d'air se déplace
+              par rapport au sol : la trajectoire réellement suivie (la <strong>route</strong>)
+              est la somme du vecteur air et du vecteur vent — c'est le
+              <strong>triangle des vitesses</strong>. L'écart entre le cap et la route est la
+              <strong>dérive</strong>. Change la force et la direction du vent et observe la
+              trajectoire sol bouger en direct.
+            </p>
+
+            <canvas class="sim-canvas" id="sim-vent" width="960" height="560"
+                    aria-label="Simulation animée du triangle des vitesses"></canvas>
+
+            <div class="lectures">
+              <div class="lecture"><span class="nom">Vitesse sol</span><span class="val" id="v-lec-sol">—</span></div>
+              <div class="lecture"><span class="nom">Route suivie</span><span class="val" id="v-lec-route">—</span></div>
+              <div class="lecture"><span class="nom">Dérive</span><span class="val" id="v-lec-derive">—</span></div>
+              <div class="lecture"><span class="nom">Cap pour corriger</span><span class="val" id="v-lec-correction">—</span></div>
+            </div>
+
+            <div class="controles">
+              <label class="controle">
+                <span class="ligne"><span>Cap de l'avion</span><span class="valeur" id="v-cap-val">360°</span></span>
+                <input type="range" id="v-cap" min="0" max="359" step="1" value="0">
+              </label>
+              <label class="controle">
+                <span class="ligne"><span>Vitesse propre</span><span class="valeur" id="v-tas-val">200 km/h</span></span>
+                <input type="range" id="v-tas" min="100" max="350" step="5" value="200">
+              </label>
+              <label class="controle">
+                <span class="ligne"><span>Direction du vent (d'où il vient)</span><span class="valeur" id="v-dvent-val">270°</span></span>
+                <input type="range" id="v-dvent" min="0" max="359" step="5" value="270">
+              </label>
+              <label class="controle">
+                <span class="ligne"><span>Vitesse du vent</span><span class="valeur" id="v-vvent-val">40 km/h</span></span>
+                <input type="range" id="v-vvent" min="0" max="120" step="5" value="40">
+              </label>
+            </div>
+          </div>
+        </article>
+
+        <!-- ============================================================
+             Fiche 3 — L'atmosphère standard (ISA)
+             ============================================================ -->
+        <article class="fiche" id="isa">
+          <div class="panneau">
+            <h2>L'atmosphère <span class="accent">standard</span> (ISA)</h2>
+            <p class="intro">
+              Pour comparer les performances et calibrer les instruments, on utilise une
+              atmosphère de référence : au niveau de la mer, <strong>1013,25 hPa</strong> et
+              <strong>+15 °C</strong>. En montant, la température perd environ
+              <strong>6,5 °C par 1 000 m</strong> (jusqu'à la tropopause vers 11 km) et la
+              pression chute d'environ <strong>1 hPa toutes les 28 ft</strong> près du sol.
+            </p>
+            <div class="tableau-defilant">
+              <table class="pedago">
+                <thead>
+                  <tr><th>Altitude</th><th>Pression</th><th>Température</th><th>Repère</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>0 m</td><td>1013 hPa</td><td>+15 °C</td><td>Niveau de la mer</td></tr>
+                  <tr><td>1 000 m</td><td>899 hPa</td><td>+8,5 °C</td><td>Petite montagne</td></tr>
+                  <tr><td>2 000 m</td><td>795 hPa</td><td>+2 °C</td><td>Vol VFR courant</td></tr>
+                  <tr><td>3 000 m</td><td>701 hPa</td><td>−4,5 °C</td><td>≈ FL100</td></tr>
+                  <tr><td>5 500 m</td><td>≈ 506 hPa</td><td>−21 °C</td><td>La moitié de la pression</td></tr>
+                  <tr><td>8 000 m</td><td>356 hPa</td><td>−37 °C</td><td>Sommet de l'Everest</td></tr>
+                  <tr><td>11 000 m</td><td>227 hPa</td><td>−56,5 °C</td><td>Tropopause / croisière jets</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+
+        <!-- ============================================================
+             Fiche 4 — Les nuages et leur classification
+             ============================================================ -->
+        <article class="fiche" id="nuages">
+          <div class="panneau">
+            <h2>Les <span class="accent">nuages</span> et leur classification</h2>
+            <p class="intro">
+              Dix genres de nuages, classés par étage. Deux familles de formes :
+              <strong>cumuliformes</strong> (bourgeonnants, air instable) et
+              <strong>stratiformes</strong> (en couches, air stable). Le préfixe donne
+              l'altitude : <em>cirro-</em> (haut), <em>alto-</em> (moyen) ; <em>nimbo-</em>
+              signale la pluie.
+            </p>
+            <div class="grille-mini">
+              <div class="mini-carte"><span class="etage">Étage supérieur (5–13 km)</span><h4>Cirrus</h4><p>Filaments blancs de cristaux de glace, « queues de cheval ». Souvent annonciateurs d'un front chaud.</p></div>
+              <div class="mini-carte"><span class="etage">Étage supérieur</span><h4>Cirrocumulus</h4><p>Petits galets blancs sans ombre — le « ciel moutonné ».</p></div>
+              <div class="mini-carte"><span class="etage">Étage supérieur</span><h4>Cirrostratus</h4><p>Voile transparent qui crée un halo autour du soleil ou de la lune.</p></div>
+              <div class="mini-carte"><span class="etage">Étage moyen (2–7 km)</span><h4>Altocumulus</h4><p>Bancs de gros galets gris et blancs, avec ombres.</p></div>
+              <div class="mini-carte"><span class="etage">Étage moyen</span><h4>Altostratus</h4><p>Couche grise uniforme au travers de laquelle le soleil paraît « dépoli ».</p></div>
+              <div class="mini-carte"><span class="etage">Étage moyen à bas</span><h4>Nimbostratus</h4><p>Couche épaisse et sombre donnant des précipitations continues.</p></div>
+              <div class="mini-carte"><span class="etage">Étage inférieur (0–2 km)</span><h4>Stratocumulus</h4><p>Rouleaux ou dalles grises, le nuage bas le plus fréquent.</p></div>
+              <div class="mini-carte"><span class="etage">Étage inférieur</span><h4>Stratus</h4><p>Couche grise basse et uniforme — le brouillard qui s'est décollé du sol.</p></div>
+              <div class="mini-carte"><span class="etage">Développement vertical</span><h4>Cumulus</h4><p>Nuage de beau temps à base plate et sommet en chou-fleur, né de la convection.</p></div>
+              <div class="mini-carte"><span class="etage">Développement vertical — DANGER</span><h4>Cumulonimbus</h4><p>Le nuage d'orage : grêle, givrage, cisaillements, rafales. À éviter absolument en vol.</p></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ============================================================
+             Fiche 5 — Les 6 instruments de base
+             ============================================================ -->
+        <article class="fiche" id="instruments">
+          <div class="panneau">
+            <h2>Les 6 <span class="accent">instruments</span> de base</h2>
+            <p class="intro">
+              Le « T basique » du tableau de bord combine trois instruments
+              <strong>barométriques</strong> (alimentés par les pressions statique et totale)
+              et trois instruments <strong>gyroscopiques</strong>.
+            </p>
+            <div class="grille-mini">
+              <div class="mini-carte"><span class="etage">Pression totale + statique</span><h4>Anémomètre (badin)</h4><p>Mesure la vitesse par différence entre pression totale (tube de Pitot) et pression statique.</p></div>
+              <div class="mini-carte"><span class="etage">Pression statique</span><h4>Altimètre</h4><p>Convertit la pression statique en altitude. Doit être calé (QNH, QFE ou 1013 hPa).</p></div>
+              <div class="mini-carte"><span class="etage">Pression statique</span><h4>Variomètre</h4><p>Indique la vitesse verticale (montée/descente) en mesurant la variation de pression statique.</p></div>
+              <div class="mini-carte"><span class="etage">Gyroscopique</span><h4>Horizon artificiel</h4><p>Donne l'assiette et l'inclinaison de l'avion par rapport à l'horizon, même sans visibilité.</p></div>
+              <div class="mini-carte"><span class="etage">Gyroscopique</span><h4>Conservateur de cap</h4><p>Gyroscope directionnel, plus stable que le compas magnétique en virage. À recaler régulièrement.</p></div>
+              <div class="mini-carte"><span class="etage">Gyroscopique</span><h4>Indicateur de virage (bille-aiguille)</h4><p>L'aiguille donne le taux de virage, la bille la symétrie du vol (« le pied du côté de la bille »).</p></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ============================================================
+             Fiche 6 — Alphabet aéronautique + mini-test
+             ============================================================ -->
+        <article class="fiche" id="alphabet">
+          <div class="panneau">
+            <h2>L'alphabet <span class="accent">aéronautique</span> international</h2>
+            <p class="intro">
+              À la radio, chaque lettre s'épelle avec un mot conventionnel (OACI) pour éviter
+              toute confusion. Indispensable pour lire une immatriculation (F-GABC =
+              «&nbsp;Fox-trot Golf Alpha Bravo Charlie&nbsp;»).
+            </p>
+            <div class="tableau-defilant">
+              <table class="pedago">
+                <tbody>
+                  <tr><td><strong>A</strong> Alpha</td><td><strong>B</strong> Bravo</td><td><strong>C</strong> Charlie</td><td><strong>D</strong> Delta</td><td><strong>E</strong> Echo</td><td><strong>F</strong> Foxtrot</td></tr>
+                  <tr><td><strong>G</strong> Golf</td><td><strong>H</strong> Hotel</td><td><strong>I</strong> India</td><td><strong>J</strong> Juliett</td><td><strong>K</strong> Kilo</td><td><strong>L</strong> Lima</td></tr>
+                  <tr><td><strong>M</strong> Mike</td><td><strong>N</strong> November</td><td><strong>O</strong> Oscar</td><td><strong>P</strong> Papa</td><td><strong>Q</strong> Quebec</td><td><strong>R</strong> Romeo</td></tr>
+                  <tr><td><strong>S</strong> Sierra</td><td><strong>T</strong> Tango</td><td><strong>U</strong> Uniform</td><td><strong>V</strong> Victor</td><td><strong>W</strong> Whiskey</td><td><strong>X</strong> X-ray</td></tr>
+                  <tr><td><strong>Y</strong> Yankee</td><td><strong>Z</strong> Zulu</td><td colspan="4"></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Mini-test : une lettre au hasard, réponse cachée -->
+            <div class="lectures" style="align-items:center; margin-top:1.4rem">
+              <div class="lecture"><span class="nom">Lettre</span><span class="val" id="alpha-lettre" style="font-size:1.6rem">—</span></div>
+              <div class="lecture"><span class="nom">Se dit…</span><span class="val" id="alpha-mot">?</span></div>
+            </div>
+            <div class="groupe-boutons" style="margin-top:1rem">
+              <button class="btn btn-or" id="alpha-tirer" type="button">Nouvelle lettre</button>
+              <button class="btn btn-contour" id="alpha-voir" type="button">Voir la réponse</button>
+            </div>
+          </div>
+        </article>
 
         <div class="bandeau-cadets">
           <span>Tu prépares les Cadets Air France ?</span>
@@ -77,5 +275,8 @@
     </div>
   </footer>
 
+  <script src="js/sims/portance.js"></script>
+  <script src="js/sims/vent-traversier.js"></script>
+  <script src="js/apprendre.js"></script>
 </body>
 </html>

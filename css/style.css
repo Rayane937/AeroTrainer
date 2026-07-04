@@ -583,6 +583,258 @@ button { font-family: inherit; }
   font-size: 0.8rem;
 }
 
+/* ============================================================
+   Module Apprendre — fiches et simulations
+   ============================================================ */
+
+/* Menu d'ancres vers les fiches */
+.menu-fiches {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+.menu-fiches a {
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--bordure);
+  color: var(--texte-2);
+  font-size: 0.88rem;
+}
+.menu-fiches a:hover { border-color: var(--or); color: var(--or-clair); }
+
+/* Une fiche = texte pédagogique + simulation */
+.fiche { margin-bottom: 2.2rem; scroll-margin-top: 80px; }
+
+.fiche .panneau h2 {
+  font-size: 1.45rem;
+  margin-bottom: 0.4rem;
+}
+.fiche .panneau h2 .accent { color: var(--or); }
+
+.fiche .intro {
+  color: var(--texte-2);
+  font-size: 0.95rem;
+  max-width: 640px;
+}
+
+/* Canvas de simulation : occupe toute la largeur, fond profond */
+.sim-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 1rem;
+  background: var(--marine-950);
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
+}
+
+/* Lectures instantanées (valeurs calculées) */
+.lectures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+.lecture {
+  flex: 1 1 130px;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
+  background: rgba(127, 192, 240, 0.05);
+  text-align: center;
+}
+.lecture .nom {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--texte-2);
+}
+.lecture .val {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--or);
+  font-variant-numeric: tabular-nums;
+}
+.lecture.alerte .val { color: var(--erreur); }
+
+/* Curseurs de réglage */
+.controles {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+  margin-top: 1.1rem;
+}
+
+.controle { font-size: 0.9rem; }
+.controle .ligne {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.3rem;
+  color: var(--texte-2);
+}
+.controle .valeur { color: var(--or); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(127, 192, 240, 0.18);
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--or);
+  border: 2px solid var(--marine-950);
+  transition: transform var(--transition);
+}
+input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.15); }
+input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--or);
+  border: 2px solid var(--marine-950);
+}
+input[type="range"]::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(127, 192, 240, 0.18);
+}
+
+/* Tableaux pédagogiques (ISA, alphabet…) */
+.tableau-defilant { overflow-x: auto; margin-top: 0.8rem; }
+table.pedago {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+table.pedago th, table.pedago td {
+  padding: 0.5rem 0.7rem;
+  border-bottom: 1px solid var(--bordure);
+  text-align: left;
+  white-space: nowrap;
+}
+table.pedago th {
+  color: var(--or);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+}
+
+/* Grille de mini-cartes (instruments, nuages) */
+.grille-mini {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+.mini-carte {
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
+  background: rgba(127, 192, 240, 0.04);
+}
+.mini-carte h4 { margin: 0 0 0.25rem; font-size: 1rem; color: var(--ciel); }
+.mini-carte p { margin: 0; font-size: 0.88rem; color: var(--texte-2); }
+.mini-carte .etage { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--or); }
+
+/* ============================================================
+   Section Cadets Air France
+   ============================================================ */
+
+/* Onglets de la page cadets */
+.onglets {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1.6rem;
+}
+.onglet {
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid var(--bordure);
+  background: transparent;
+  color: var(--texte-2);
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: border-color var(--transition), color var(--transition), background var(--transition);
+}
+.onglet:hover { border-color: var(--ciel); color: var(--blanc); }
+.onglet.actif {
+  background: var(--or);
+  border-color: var(--or);
+  color: var(--marine-950);
+  font-weight: 600;
+}
+
+/* Champ de réponse au calcul mental */
+.champ-reponse {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--bordure);
+  background: rgba(127, 192, 240, 0.05);
+  color: var(--blanc);
+  font-size: 1.1rem;
+  font-family: inherit;
+}
+.champ-reponse:focus { outline: none; border-color: var(--or); }
+
+/* Compte à rebours par question */
+.compte-rebours {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(127, 192, 240, 0.12);
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+.compte-rebours .restant {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--ok), var(--or));
+  transition: width 200ms linear;
+}
+.compte-rebours .restant.urgent { background: var(--erreur); }
+
+/* Étapes du parcours cadets (frise) */
+.etapes {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+}
+.etapes li {
+  position: relative;
+  padding: 0 0 1.3rem 2rem;
+  border-left: 2px solid var(--bordure);
+  margin-left: 0.6rem;
+}
+.etapes li:last-child { border-left-color: transparent; padding-bottom: 0; }
+.etapes li::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--or);
+  border: 3px solid var(--marine-950);
+}
+.etapes h4 { margin: 0 0 0.25rem; font-size: 1rem; color: var(--or); }
+.etapes p { margin: 0; font-size: 0.92rem; color: var(--texte-2); }
+
 /* ---------- Accessibilité : réduire les animations ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
