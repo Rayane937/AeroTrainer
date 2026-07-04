@@ -43,23 +43,193 @@
 
     <section class="section">
       <div class="conteneur">
-        <!-- Module en construction : contenu prévu par le plan projet -->
-        <div class="panneau a-venir">
-          <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M2 16.5 21.5 10c.9-.3 1.4-1.3 1-2.2-.3-.8-1.2-1.2-2-1L14 8.5 6.5 4 4 5l5 5.5-4.5 1.5L2 10.5l-1.5 1z"/>
-            <path d="M8 20h9"/>
-          </svg>
-          <h2>Section en préparation</h2>
-          <p style="color:var(--texte-2)">Cette section arrivera dans une prochaine étape. Au programme :</p>
-          <ul>
-            <li>Quiz culture Air France (histoire, flotte, SkyTeam…)</li>
-            <li>Calcul mental chronométré type PSY0 (généré aléatoirement)</li>
-            <li>Suites logiques et matrices</li>
-            <li>QCM d'anglais orienté aviation</li>
-            <li>Page info : parcours de sélection PSY0 → PSY1 → PSY2</li>
-          </ul>
-          <p style="margin-top:1.4rem"><a class="btn btn-or" href="quiz.html">En attendant, révise le quiz BIA</a></p>
+
+        <!-- Onglets de navigation interne -->
+        <div class="onglets" role="tablist" aria-label="Ateliers de préparation">
+          <button type="button" class="onglet actif" data-volet="parcours">Le parcours</button>
+          <button type="button" class="onglet" data-volet="culture">Culture Air France</button>
+          <button type="button" class="onglet" data-volet="calcul">Calcul mental</button>
+          <button type="button" class="onglet" data-volet="suites">Suites logiques</button>
+          <button type="button" class="onglet" data-volet="anglais">Anglais</button>
         </div>
+
+        <!-- ============================================================
+             Volet 1 — Le parcours de sélection
+             ============================================================ -->
+        <div class="volet" id="volet-parcours">
+          <div class="panneau">
+            <h2>Le programme <span class="accent">Cadets</span>, c'est quoi ?</h2>
+            <p style="color:var(--texte-2)">
+              La filière Cadets permet d'intégrer Air France comme élève-pilote
+              <em>ab initio</em> : la compagnie sélectionne des candidats sans expérience
+              de pilotage et finance leur formation jusqu'au poste de copilote.
+              La sélection, exigeante, se déroule en plusieurs étapes.
+            </p>
+
+            <ol class="etapes">
+              <li>
+                <h4>Dossier de candidature</h4>
+                <p>Conditions générales (à titre indicatif) : être majeur, titulaire du bac,
+                bon niveau d'anglais, aptitude médicale de classe 1 à obtenir.
+                Vérifie les critères en vigueur sur le site officiel.</p>
+              </li>
+              <li>
+                <h4>PSY0 — tests psychotechniques</h4>
+                <p>Épreuves collectives sur ordinateur : logique, calcul mental, mémoire,
+                attention partagée, anglais. C'est exactement ce que tu entraînes ici
+                avec les onglets « Calcul mental », « Suites logiques » et « Anglais ».</p>
+              </li>
+              <li>
+                <h4>PSY1 — aptitudes et travail en groupe</h4>
+                <p>Tests psychomoteurs (coordination, multitâche) et exercices de groupe
+                pour évaluer la communication et l'esprit d'équipage.</p>
+              </li>
+              <li>
+                <h4>PSY2 — entretiens finaux</h4>
+                <p>Entretiens avec des psychologues et des pilotes de la compagnie :
+                motivation, personnalité, connaissance du métier… et d'Air France
+                (d'où l'onglet « Culture Air France » !).</p>
+              </li>
+              <li>
+                <h4>La formation cadet</h4>
+                <p>Une fois admis : formation théorique ATPL puis formation pratique,
+                jusqu'à la qualification et l'entrée en compagnie comme copilote.</p>
+              </li>
+            </ol>
+
+            <p class="note-info" style="margin-top:1.4rem">
+              Informations données à titre indicatif et susceptibles d'évoluer :
+              réfère-toi toujours au
+              <a href="https://recrutement.airfrance.com" target="_blank" rel="noopener">site
+              de recrutement officiel d'Air France</a> pour les conditions et le calendrier
+              en vigueur.
+            </p>
+
+            <h3 style="margin-top:1.6rem">Conseils de préparation</h3>
+            <ul>
+              <li><strong>Régularité</strong> : 15 minutes de calcul mental par jour valent mieux qu'une journée entière la veille.</li>
+              <li><strong>Anglais</strong> : écoute des communications réelles (LiveATC, vidéos cockpit) pour te familiariser avec la phraséologie.</li>
+              <li><strong>Culture aéro</strong> : le quiz BIA de ce site couvre les fondamentaux attendus d'un passionné.</li>
+              <li><strong>Le jour J</strong> : sommeil, hydratation, et lis chaque consigne deux fois avant de commencer.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- ============================================================
+             Volet 2 — Quiz culture Air France
+             ============================================================ -->
+        <div class="volet masque" id="volet-culture">
+          <div class="panneau">
+            <h2>Culture <span class="accent">Air France</span></h2>
+            <p style="color:var(--texte-2)">
+              Histoire de la compagnie, flotte, alliance SkyTeam, Concorde…
+              20 questions pour briller en entretien. Feedback et explication
+              après chaque réponse ; ta progression est sauvegardée.
+            </p>
+            <div class="groupe-boutons">
+              <button type="button" class="btn btn-or" id="btn-culture">Lancer le quiz ✈</button>
+            </div>
+            <div id="zone-culture" style="margin-top:1rem"></div>
+          </div>
+        </div>
+
+        <!-- ============================================================
+             Volet 3 — Calcul mental chronométré
+             ============================================================ -->
+        <div class="volet masque" id="volet-calcul">
+          <div class="panneau">
+            <h2>Calcul mental <span class="accent">chronométré</span></h2>
+
+            <!-- Accueil de l'atelier -->
+            <div id="calcul-accueil">
+              <p style="color:var(--texte-2)">
+                10 questions générées aléatoirement, 20 secondes chacune :
+                vitesses-temps-distances, règles de trois, conversions aéronautiques.
+                Réponds au clavier, valide avec Entrée. Comme au PSY0 : va vite,
+                mais va juste.
+              </p>
+              <div class="groupe-boutons">
+                <button type="button" class="btn btn-or" id="btn-calcul-demarrer">Démarrer la série ⏱</button>
+              </div>
+            </div>
+
+            <!-- Série en cours -->
+            <div id="calcul-jeu" class="masque">
+              <div class="quiz-etat">
+                <span id="calcul-compteur">Question 1 / 10</span>
+                <span id="calcul-score">Score : 0</span>
+              </div>
+              <div class="compte-rebours"><div class="restant" id="calcul-restant"></div></div>
+              <p class="question-texte" id="calcul-enonce"></p>
+              <p style="color:var(--texte-2);font-size:0.85rem;margin-bottom:0.5rem" id="calcul-unite"></p>
+              <input type="text" inputmode="decimal" autocomplete="off" class="champ-reponse"
+                     id="calcul-reponse" placeholder="Ta réponse…" aria-label="Ta réponse">
+              <div class="explication masque" id="calcul-verdict" style="margin-top:1rem"></div>
+              <div class="groupe-boutons" style="margin-top:1rem">
+                <button type="button" class="btn btn-or" id="btn-calcul-valider">Valider</button>
+                <button type="button" class="btn btn-or masque" id="btn-calcul-suivant">Question suivante →</button>
+              </div>
+            </div>
+
+            <!-- Fin de série -->
+            <div id="calcul-fin" class="masque">
+              <div class="note-finale" id="calcul-note"></div>
+              <p style="text-align:center;color:var(--texte-2)" id="calcul-commentaire"></p>
+              <div class="groupe-boutons">
+                <button type="button" class="btn btn-or" id="btn-calcul-rejouer">Nouvelle série ↻</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================================
+             Volet 4 — Suites logiques
+             ============================================================ -->
+        <div class="volet masque" id="volet-suites">
+          <div class="panneau">
+            <h2>Suites <span class="accent">logiques</span></h2>
+
+            <div id="suites-accueil">
+              <p style="color:var(--texte-2)">
+                Trouve le terme suivant de chaque suite : arithmétiques, géométriques,
+                alternées, carrés, sommes… 10 suites par série, avec l'explication de la
+                règle après chaque réponse.
+              </p>
+              <div class="groupe-boutons">
+                <button type="button" class="btn btn-or" id="btn-suites-demarrer">Démarrer la série 🧠</button>
+              </div>
+            </div>
+
+            <div id="suites-jeu" class="masque"></div>
+
+            <div id="suites-fin" class="masque">
+              <div class="note-finale" id="suites-note"></div>
+              <p style="text-align:center;color:var(--texte-2)" id="suites-commentaire"></p>
+              <div class="groupe-boutons">
+                <button type="button" class="btn btn-or" id="btn-suites-rejouer">Nouvelle série ↻</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================================
+             Volet 5 — Anglais aéronautique
+             ============================================================ -->
+        <div class="volet masque" id="volet-anglais">
+          <div class="panneau">
+            <h2><span class="accent">Anglais</span> orienté aviation</h2>
+            <p style="color:var(--texte-2)">
+              Vocabulaire technique, phraséologie et grammaire de base : le niveau
+              attendu pour aborder sereinement l'épreuve d'anglais. Feedback et
+              explication après chaque question.
+            </p>
+            <div class="groupe-boutons">
+              <button type="button" class="btn btn-or" id="btn-anglais">Lancer le QCM 🇬🇧</button>
+            </div>
+            <div id="zone-anglais" style="margin-top:1rem"></div>
+          </div>
+        </div>
+
       </div>
     </section>
   </main>
@@ -71,5 +241,7 @@
     </div>
   </footer>
 
+  <script src="js/progress.js"></script>
+  <script src="js/cadets.js"></script>
 </body>
 </html>
