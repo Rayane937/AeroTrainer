@@ -31,21 +31,94 @@
   </header>
 
   <main>
-    <section class="hero">
-      <div class="conteneur">
-        <h1>Quiz <span class="accent">BIA</span></h1>
-        <p class="sous-titre">
-          Six catégories du programme, deux modes de jeu, des explications à chaque question.
-        </p>
-      </div>
-    </section>
-
     <section class="section">
-      <div class="conteneur">
-        <div class="panneau a-venir">
-          <h2>Moteur de quiz en préparation</h2>
-          <p style="color:var(--texte-2)">Le quiz arrive à la prochaine étape de développement.</p>
+      <div class="conteneur" style="max-width:760px">
+
+        <!-- ===== Message de chargement (remplacé au démarrage) ===== -->
+        <div id="ecran-chargement">
+          <p class="texte-vide">Chargement des questions…</p>
         </div>
+
+        <!-- ===== Écran 1 : configuration de la session ===== -->
+        <div id="ecran-config" class="masque">
+          <h1 class="section-titre" style="margin-top:0">Quiz <span class="accent">BIA</span></h1>
+
+          <div class="panneau">
+            <div class="choix-groupe">
+              <span class="legende">Catégorie</span>
+              <div class="puces" id="choix-categories">
+                <!-- Puces générées par quiz.js -->
+              </div>
+            </div>
+
+            <div class="choix-groupe">
+              <span class="legende">Mode de jeu</span>
+              <div class="puces" id="choix-modes">
+                <button type="button" class="puce selectionnee" data-mode="entrainement">Entraînement</button>
+                <button type="button" class="puce" data-mode="examen">Examen (20 questions chrono)</button>
+                <button type="button" class="puce" data-mode="erreurs">Revoir mes erreurs</button>
+              </div>
+            </div>
+
+            <p class="note-info">
+              Entraînement : explication détaillée après chaque question.
+              Examen : 20 questions au hasard, chronomètre et note finale sur 20.
+            </p>
+
+            <div class="groupe-boutons" style="margin-top:1rem">
+              <button type="button" class="btn btn-or" id="btn-demarrer">Démarrer ✈</button>
+            </div>
+          </div>
+
+          <!-- Scores par catégorie (localStorage) -->
+          <div class="panneau" style="margin-top:1rem">
+            <h2 style="font-size:1.15rem;margin-bottom:0.6rem">Tes scores par catégorie</h2>
+            <div id="panneau-scores">
+              <p class="texte-vide">Réponds à tes premières questions pour voir tes statistiques.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== Écran 2 : question en cours ===== -->
+        <div id="ecran-question" class="masque">
+          <div class="quiz-etat">
+            <span id="compteur">Question 1 / 20</span>
+            <span class="chrono masque" id="chrono">00:00</span>
+          </div>
+          <div class="barre-quiz"><span class="remplissage" id="barre-remplissage"></span></div>
+
+          <div class="panneau">
+            <p class="question-categorie" id="question-categorie"></p>
+            <p class="question-texte" id="question-texte"></p>
+            <div class="reponses" id="reponses"></div>
+            <div class="explication masque" id="explication"></div>
+            <div class="groupe-boutons">
+              <button type="button" class="btn btn-or masque" id="btn-suivant">Question suivante →</button>
+            </div>
+          </div>
+
+          <p class="centre" style="margin-top:1rem">
+            <button type="button" class="btn btn-contour" id="btn-abandonner">Abandonner la session</button>
+          </p>
+        </div>
+
+        <!-- ===== Écran 3 : résultats et correction ===== -->
+        <div id="ecran-resultats" class="masque">
+          <div class="panneau">
+            <div class="note-finale" id="note-finale"></div>
+            <div class="groupe-boutons">
+              <button type="button" class="btn btn-or" id="btn-rejouer">Nouvelle session</button>
+            </div>
+          </div>
+          <div class="panneau" style="margin-top:1rem" id="correction"></div>
+        </div>
+
+        <!-- Bandeau croisé vers la section Cadets Air France -->
+        <div class="bandeau-cadets">
+          <span>Tu prépares les Cadets Air France ?</span>
+          <a href="cadets.html">→ Découvre la section dédiée</a>
+        </div>
+
       </div>
     </section>
   </main>
@@ -57,5 +130,7 @@
     </div>
   </footer>
 
+  <script src="js/progress.js"></script>
+  <script src="js/quiz.js"></script>
 </body>
 </html>
