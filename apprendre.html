@@ -48,6 +48,9 @@
         <nav class="menu-fiches" aria-label="Fiches">
           <a href="#portance">4 forces &amp; portance</a>
           <a href="#vent">Vent traversier</a>
+          <a href="#altimetre">Altimètre</a>
+          <a href="#finesse">Finesse &amp; plané</a>
+          <a href="#charge">Facteur de charge</a>
           <a href="#isa">Atmosphère ISA</a>
           <a href="#nuages">Nuages</a>
           <a href="#instruments">Instruments</a>
@@ -144,7 +147,118 @@
         </article>
 
         <!-- ============================================================
-             Fiche 3 — L'atmosphère standard (ISA)
+             Fiche 3 — Altimètre et pression atmosphérique (simulation)
+             ============================================================ -->
+        <article class="fiche" id="altimetre">
+          <div class="panneau">
+            <h2>L'<span class="accent">altimètre</span> et la pression atmosphérique</h2>
+            <p class="intro">
+              L'altimètre n'est qu'un baromètre gradué en pieds : il déduit l'altitude de la
+              pression statique, qui baisse d'environ <strong>1 hPa toutes les 28 ft</strong>
+              près du sol. Encore faut-il lui donner la bonne référence : c'est le
+              <strong>calage</strong> (QNH pour lire l'altitude, 1013 hPa au niveau de vol).
+              Ici la pression réelle au niveau de la mer vaut 1013 hPa : décale le calage et
+              regarde l'altimètre se tromper.
+            </p>
+
+            <canvas class="sim-canvas" id="sim-altimetre" width="960" height="480"
+                    aria-label="Simulation animée de l'altimètre et de la colonne d'atmosphère"></canvas>
+
+            <div class="lectures">
+              <div class="lecture"><span class="nom">Altitude indiquée</span><span class="val" id="a-lec-indique">—</span></div>
+              <div class="lecture"><span class="nom">Pression à l'avion</span><span class="val" id="a-lec-pression">—</span></div>
+              <div class="lecture"><span class="nom">Température ISA</span><span class="val" id="a-lec-temp">—</span></div>
+              <div class="lecture"><span class="nom">Erreur de lecture</span><span class="val" id="a-lec-ecart">—</span></div>
+            </div>
+
+            <div class="controles">
+              <label class="controle">
+                <span class="ligne"><span>Altitude réelle de l'avion</span><span class="valeur" id="a-altitude-val">3000 ft</span></span>
+                <input type="range" id="a-altitude" min="0" max="10000" step="100" value="3000">
+              </label>
+              <label class="controle">
+                <span class="ligne"><span>Calage altimétrique</span><span class="valeur" id="a-calage-val">1013 hPa</span></span>
+                <input type="range" id="a-calage" min="960" max="1050" step="1" value="1013">
+              </label>
+            </div>
+          </div>
+        </article>
+
+        <!-- ============================================================
+             Fiche 4 — Finesse et plané (simulation)
+             ============================================================ -->
+        <article class="fiche" id="finesse">
+          <div class="panneau">
+            <h2><span class="accent">Finesse</span> et plané</h2>
+            <p class="intro">
+              La <strong>finesse</strong> est le rapport entre la distance parcourue et la
+              hauteur perdue : un planeur de finesse 40 parcourt 40 km en perdant 1 000 m.
+              Le vent change tout : vent arrière, la finesse <em>sol</em> augmente ;
+              vent de face, elle s'écroule. Vitesse de plané fixée à 100 km/h pour la
+              démonstration.
+            </p>
+
+            <canvas class="sim-canvas" id="sim-finesse" width="960" height="440"
+                    aria-label="Simulation animée de la trajectoire de plané"></canvas>
+
+            <div class="lectures">
+              <div class="lecture"><span class="nom">Finesse sol</span><span class="val" id="f-lec-finsol">—</span></div>
+              <div class="lecture"><span class="nom">Distance franchissable</span><span class="val" id="f-lec-distance">—</span></div>
+              <div class="lecture"><span class="nom">Taux de chute</span><span class="val" id="f-lec-vz">—</span></div>
+              <div class="lecture"><span class="nom">Durée du plané</span><span class="val" id="f-lec-duree">—</span></div>
+            </div>
+
+            <div class="controles">
+              <label class="controle">
+                <span class="ligne"><span>Finesse de l'aéronef</span><span class="valeur" id="f-finesse-val">30</span></span>
+                <input type="range" id="f-finesse" min="5" max="60" step="1" value="30">
+              </label>
+              <label class="controle">
+                <span class="ligne"><span>Altitude de départ</span><span class="valeur" id="f-altitude-val">1000 m</span></span>
+                <input type="range" id="f-altitude" min="200" max="2000" step="50" value="1000">
+              </label>
+              <label class="controle">
+                <span class="ligne"><span>Vent (face ← → arrière)</span><span class="valeur" id="f-vent-val">calme</span></span>
+                <input type="range" id="f-vent" min="-50" max="50" step="5" value="0">
+              </label>
+            </div>
+          </div>
+        </article>
+
+        <!-- ============================================================
+             Fiche 5 — Facteur de charge en virage (simulation)
+             ============================================================ -->
+        <article class="fiche" id="charge">
+          <div class="panneau">
+            <h2>Le <span class="accent">facteur de charge</span> en virage</h2>
+            <p class="intro">
+              En virage, la portance doit porter l'avion <em>et</em> le faire tourner :
+              elle doit donc grandir. Le rapport entre la portance nécessaire et le poids
+              est le facteur de charge <strong>n&nbsp;=&nbsp;1/cos&nbsp;φ</strong>. À 60°
+              d'inclinaison, tout pèse deux fois plus lourd — et la vitesse de décrochage
+              grimpe comme <strong>√n</strong>. Incline, et observe.
+            </p>
+
+            <canvas class="sim-canvas" id="sim-charge" width="960" height="440"
+                    aria-label="Simulation animée du facteur de charge en virage"></canvas>
+
+            <div class="lectures">
+              <div class="lecture"><span class="nom">Facteur de charge n</span><span class="val" id="c-lec-n">—</span></div>
+              <div class="lecture"><span class="nom">Poids ressenti (pilote 80 kg)</span><span class="val" id="c-lec-poids">—</span></div>
+              <div class="lecture"><span class="nom">Vitesse de décrochage</span><span class="val" id="c-lec-vs">—</span></div>
+            </div>
+
+            <div class="controles">
+              <label class="controle">
+                <span class="ligne"><span>Inclinaison du virage φ</span><span class="valeur" id="c-inclinaison-val">30°</span></span>
+                <input type="range" id="c-inclinaison" min="0" max="75" step="1" value="30">
+              </label>
+            </div>
+          </div>
+        </article>
+
+        <!-- ============================================================
+             Fiche 6 — L'atmosphère standard (ISA)
              ============================================================ -->
         <article class="fiche" id="isa">
           <div class="panneau">
@@ -176,7 +290,7 @@
         </article>
 
         <!-- ============================================================
-             Fiche 4 — Les nuages et leur classification
+             Fiche 7 — Les nuages et leur classification
              ============================================================ -->
         <article class="fiche" id="nuages">
           <div class="panneau">
@@ -204,7 +318,7 @@
         </article>
 
         <!-- ============================================================
-             Fiche 5 — Les 6 instruments de base
+             Fiche 8 — Les 6 instruments de base
              ============================================================ -->
         <article class="fiche" id="instruments">
           <div class="panneau">
@@ -226,7 +340,7 @@
         </article>
 
         <!-- ============================================================
-             Fiche 6 — Alphabet aéronautique + mini-test
+             Fiche 9 — Alphabet aéronautique + mini-test
              ============================================================ -->
         <article class="fiche" id="alphabet">
           <div class="panneau">
@@ -277,6 +391,9 @@
 
   <script src="js/sims/portance.js"></script>
   <script src="js/sims/vent-traversier.js"></script>
+  <script src="js/sims/altimetre.js"></script>
+  <script src="js/sims/finesse.js"></script>
+  <script src="js/sims/facteur-charge.js"></script>
   <script src="js/apprendre.js"></script>
 </body>
 </html>
