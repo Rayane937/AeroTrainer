@@ -1,0 +1,609 @@
+/* ============================================================
+   AeroTrainer — Feuille de style globale
+   Direction artistique : bleu nuit / blanc / accents dorés
+   (inspiration cockpit + affiches vintage de compagnies aériennes)
+   Mobile first : les styles de base ciblent le téléphone,
+   les media queries élargissent pour tablette/desktop.
+   ============================================================ */
+
+/* ---------- Variables de thème ---------- */
+:root {
+  /* Palette */
+  --marine-950: #071120;        /* fond le plus profond */
+  --marine-900: #0a1930;        /* fond de page */
+  --marine-800: #0f2340;        /* surfaces (cartes, panneaux) */
+  --marine-700: #163155;        /* surfaces survolées / actives */
+  --or:        #e2b857;         /* accent doré principal */
+  --or-clair:  #f0d18c;         /* doré clair (survols, détails) */
+  --ciel:      #7fc0f0;         /* accent bleu ciel */
+  --blanc:     #f2f6fb;         /* texte principal */
+  --texte-2:   #a9bdd6;         /* texte secondaire */
+  --bordure:   rgba(127, 192, 240, 0.16);
+  --ok:        #5ec98a;         /* bonne réponse */
+  --erreur:    #e0646c;         /* mauvaise réponse */
+
+  /* Typographie */
+  --police-texte: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --police-titre: "Playfair Display", Georgia, "Times New Roman", serif;
+
+  /* Divers */
+  --rayon: 14px;
+  --transition: 180ms ease;
+  --largeur-max: 1080px;
+}
+
+/* ---------- Reset léger ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--police-texte);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--blanc);
+  background-color: var(--marine-900);
+  /* Léger dégradé "ciel nocturne" du haut vers le bas */
+  background-image:
+    radial-gradient(ellipse 90% 55% at 50% -10%, rgba(127, 192, 240, 0.10), transparent 70%),
+    linear-gradient(180deg, var(--marine-900) 0%, var(--marine-950) 100%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, svg { max-width: 100%; height: auto; display: block; }
+
+h1, h2, h3 {
+  font-family: var(--police-titre);
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0 0 0.5em;
+}
+
+p { margin: 0 0 1em; }
+
+a { color: var(--ciel); text-decoration: none; transition: color var(--transition); }
+a:hover { color: var(--or-clair); }
+
+button { font-family: inherit; }
+
+/* Conteneur central */
+.conteneur {
+  width: 100%;
+  max-width: var(--largeur-max);
+  margin: 0 auto;
+  padding: 0 1.1rem;
+}
+
+/* ---------- En-tête / navigation ---------- */
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(7, 17, 32, 0.85);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--bordure);
+}
+
+.entete .conteneur {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 60px;
+}
+
+.marque {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--police-titre);
+  font-size: 1.25rem;
+  color: var(--blanc);
+  white-space: nowrap;
+}
+.marque:hover { color: var(--blanc); }
+.marque svg { width: 26px; height: 26px; flex-shrink: 0; }
+.marque .accent { color: var(--or); }
+
+.nav-liens {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;            /* petits écrans : la nav défile au besoin */
+  -webkit-overflow-scrolling: touch;
+}
+
+.nav-liens a {
+  display: block;
+  padding: 0.45rem 0.7rem;
+  border-radius: 8px;
+  color: var(--texte-2);
+  font-size: 0.92rem;
+  white-space: nowrap;
+}
+.nav-liens a:hover { color: var(--blanc); background: rgba(127, 192, 240, 0.08); }
+.nav-liens a.actif { color: var(--or); }
+
+/* ---------- Hero (accueil et hauts de page) ---------- */
+.hero {
+  position: relative;
+  padding: 3.2rem 0 2.6rem;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero h1 {
+  font-size: clamp(2.1rem, 6.5vw, 3.6rem);
+  letter-spacing: 0.01em;
+  margin-bottom: 0.4em;
+}
+.hero h1 .accent { color: var(--or); }
+
+.hero .sous-titre {
+  max-width: 560px;
+  margin: 0 auto 1.6rem;
+  color: var(--texte-2);
+  font-size: 1.05rem;
+}
+
+/* Trait décoratif "trajectoire" sous le hero */
+.trajectoire {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 1.8rem auto 0;
+  color: var(--or);
+  opacity: 0.75;
+}
+.trajectoire::before,
+.trajectoire::after {
+  content: "";
+  height: 1px;
+  width: min(120px, 24vw);
+  background: linear-gradient(90deg, transparent, var(--or));
+}
+.trajectoire::after {
+  background: linear-gradient(90deg, var(--or), transparent);
+}
+.trajectoire svg { width: 22px; height: 22px; }
+
+/* ---------- Boutons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 0.98rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform var(--transition), background var(--transition),
+              border-color var(--transition), color var(--transition);
+}
+.btn:active { transform: scale(0.97); }
+
+.btn-or {
+  background: var(--or);
+  color: var(--marine-950);
+}
+.btn-or:hover { background: var(--or-clair); color: var(--marine-950); }
+
+.btn-contour {
+  background: transparent;
+  color: var(--blanc);
+  border-color: var(--bordure);
+}
+.btn-contour:hover { border-color: var(--or); color: var(--or-clair); }
+
+.btn[disabled] { opacity: 0.45; cursor: not-allowed; }
+
+.groupe-boutons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.7rem;
+}
+
+/* ---------- Sections ---------- */
+.section { padding: 2.4rem 0; }
+
+.section-titre {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  text-align: center;
+  margin-bottom: 1.6rem;
+}
+.section-titre .accent { color: var(--or); }
+
+/* ---------- Cartes de modules (accueil) ---------- */
+.grille-modules {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.carte-module {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.5rem 1.4rem;
+  background: linear-gradient(160deg, var(--marine-800), rgba(15, 35, 64, 0.6));
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  color: var(--blanc);
+  transition: transform var(--transition), border-color var(--transition),
+              box-shadow var(--transition);
+}
+.carte-module:hover {
+  transform: translateY(-4px);
+  border-color: rgba(226, 184, 87, 0.55);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  color: var(--blanc);
+}
+
+.carte-module .icone {
+  width: 44px;
+  height: 44px;
+  color: var(--or);
+}
+
+.carte-module h3 { font-size: 1.3rem; margin: 0; }
+
+.carte-module p {
+  margin: 0;
+  color: var(--texte-2);
+  font-size: 0.95rem;
+  flex-grow: 1;
+}
+
+.carte-module .lien-acces {
+  margin-top: 0.4rem;
+  color: var(--or);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.carte-module:hover .lien-acces { color: var(--or-clair); }
+
+/* ---------- Panneaux génériques ---------- */
+.panneau {
+  background: var(--marine-800);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  padding: 1.4rem 1.3rem;
+}
+
+.panneau + .panneau { margin-top: 1rem; }
+
+/* ---------- Progression (accueil + quiz) ---------- */
+.ligne-progression {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.45rem 0;
+}
+
+.ligne-progression .etiquette {
+  flex: 0 0 46%;
+  font-size: 0.88rem;
+  color: var(--texte-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.barre {
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(127, 192, 240, 0.12);
+  overflow: hidden;
+}
+
+.barre .remplissage {
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--ciel), var(--or));
+  transition: width 400ms ease;
+}
+
+.ligne-progression .valeur {
+  flex: 0 0 3.2rem;
+  text-align: right;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--blanc);
+}
+
+.texte-vide {
+  color: var(--texte-2);
+  font-style: italic;
+  text-align: center;
+  margin: 0;
+}
+
+/* ---------- Bandeau croisé Cadets Air France ---------- */
+.bandeau-cadets {
+  margin-top: 2rem;
+  padding: 0.9rem 1.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-align: center;
+  background: rgba(226, 184, 87, 0.08);
+  border: 1px dashed rgba(226, 184, 87, 0.4);
+  border-radius: var(--rayon);
+  font-size: 0.92rem;
+  color: var(--texte-2);
+}
+.bandeau-cadets a { color: var(--or); font-weight: 600; }
+.bandeau-cadets a:hover { color: var(--or-clair); }
+
+/* ---------- Pied de page ---------- */
+.pied {
+  margin-top: 3rem;
+  padding: 1.6rem 0 2rem;
+  border-top: 1px solid var(--bordure);
+  text-align: center;
+  color: var(--texte-2);
+  font-size: 0.85rem;
+}
+.pied p { margin: 0.2em 0; }
+.pied .accent { color: var(--or); }
+
+/* ============================================================
+   Module Quiz
+   ============================================================ */
+
+/* --- Écran de configuration --- */
+.choix-groupe { margin-bottom: 1.3rem; }
+
+.choix-groupe .legende {
+  display: block;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--texte-2);
+  margin-bottom: 0.6rem;
+}
+
+.puces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.puce {
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--bordure);
+  background: transparent;
+  color: var(--blanc);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition),
+              color var(--transition);
+}
+.puce:hover { border-color: var(--ciel); }
+.puce.selectionnee {
+  background: var(--or);
+  border-color: var(--or);
+  color: var(--marine-950);
+  font-weight: 600;
+}
+
+/* --- Bandeau d'état pendant le quiz --- */
+.quiz-etat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+  font-size: 0.9rem;
+  color: var(--texte-2);
+  font-variant-numeric: tabular-nums;
+}
+.quiz-etat .chrono { color: var(--or); font-weight: 600; }
+
+.barre-quiz {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(127, 192, 240, 0.12);
+  overflow: hidden;
+  margin-bottom: 1.4rem;
+}
+.barre-quiz .remplissage {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--ciel), var(--or));
+  transition: width 300ms ease;
+}
+
+/* --- Question et réponses --- */
+.question-categorie {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ciel);
+  margin-bottom: 0.5rem;
+}
+
+.question-texte {
+  font-family: var(--police-titre);
+  font-size: clamp(1.15rem, 3.5vw, 1.45rem);
+  margin-bottom: 1.2rem;
+}
+
+.reponses {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
+  margin-bottom: 1.2rem;
+}
+
+.reponse {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  width: 100%;
+  text-align: left;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--bordure);
+  background: rgba(127, 192, 240, 0.04);
+  color: var(--blanc);
+  font-size: 0.97rem;
+  line-height: 1.45;
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition);
+}
+.reponse:hover:not([disabled]) {
+  border-color: var(--ciel);
+  background: rgba(127, 192, 240, 0.09);
+}
+.reponse[disabled] { cursor: default; }
+
+.reponse .lettre {
+  flex-shrink: 0;
+  width: 1.6rem;
+  height: 1.6rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--bordure);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--texte-2);
+}
+
+/* États après validation */
+.reponse.juste {
+  border-color: var(--ok);
+  background: rgba(94, 201, 138, 0.12);
+}
+.reponse.juste .lettre { border-color: var(--ok); color: var(--ok); }
+
+.reponse.fausse {
+  border-color: var(--erreur);
+  background: rgba(224, 100, 108, 0.12);
+}
+.reponse.fausse .lettre { border-color: var(--erreur); color: var(--erreur); }
+
+.reponse.estompee { opacity: 0.5; }
+
+/* --- Encart d'explication (mode entraînement) --- */
+.explication {
+  padding: 1rem 1.1rem;
+  border-left: 3px solid var(--or);
+  border-radius: 0 10px 10px 0;
+  background: rgba(226, 184, 87, 0.07);
+  font-size: 0.95rem;
+  margin-bottom: 1.2rem;
+}
+.explication .verdict {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+.explication .verdict.ok { color: var(--ok); }
+.explication .verdict.ko { color: var(--erreur); }
+.explication p { margin: 0; color: var(--blanc); }
+
+/* --- Écran de résultats --- */
+.note-finale {
+  text-align: center;
+  margin-bottom: 1.4rem;
+}
+.note-finale .note {
+  font-family: var(--police-titre);
+  font-size: clamp(2.6rem, 10vw, 4rem);
+  color: var(--or);
+  line-height: 1.1;
+}
+.note-finale .detail { color: var(--texte-2); font-size: 0.95rem; }
+
+.correction-item {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--bordure);
+  font-size: 0.94rem;
+}
+.correction-item:last-child { border-bottom: none; }
+.correction-item .q { font-weight: 600; margin-bottom: 0.35rem; }
+.correction-item .statut-ok { color: var(--ok); font-weight: 600; }
+.correction-item .statut-ko { color: var(--erreur); font-weight: 600; }
+.correction-item .bonne { color: var(--ok); }
+.correction-item .expl { color: var(--texte-2); margin: 0.3rem 0 0; }
+
+/* --- Divers quiz --- */
+.masque { display: none !important; }
+
+.centre { text-align: center; }
+
+.note-info {
+  font-size: 0.85rem;
+  color: var(--texte-2);
+  text-align: center;
+}
+
+/* ---------- Page "en construction" ---------- */
+.a-venir {
+  text-align: center;
+  padding: 2.5rem 1.4rem;
+}
+.a-venir .icone { width: 52px; height: 52px; margin: 0 auto 1rem; color: var(--or); opacity: 0.8; }
+.a-venir h2 { font-size: 1.5rem; }
+.a-venir ul {
+  list-style: none;
+  padding: 0;
+  margin: 1rem auto 0;
+  max-width: 420px;
+  text-align: left;
+  color: var(--texte-2);
+  font-size: 0.95rem;
+}
+.a-venir li {
+  padding: 0.4rem 0 0.4rem 1.4rem;
+  position: relative;
+}
+.a-venir li::before {
+  content: "✈";
+  position: absolute;
+  left: 0;
+  color: var(--or);
+  font-size: 0.8rem;
+}
+
+/* ---------- Accessibilité : réduire les animations ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+  html { scroll-behavior: auto; }
+}
+
+/* ============================================================
+   Media queries — élargissement tablette / desktop
+   ============================================================ */
+
+@media (min-width: 640px) {
+  .grille-modules { grid-template-columns: repeat(3, 1fr); }
+  .hero { padding: 4.5rem 0 3.4rem; }
+  .panneau { padding: 1.8rem 1.7rem; }
+  .reponses { gap: 0.75rem; }
+}
+
+@media (min-width: 900px) {
+  .section { padding: 3rem 0; }
+  .ligne-progression .etiquette { flex-basis: 38%; }
+}
